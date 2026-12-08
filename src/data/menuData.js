@@ -39,7 +39,7 @@ export const sections = [
 export const categories = [
   {
     id: 'especiales',
-    name: 'Especial de la Casa',
+    name: 'Especiales de la Casa',
     en: 'House Specials',
     note: 'Con papa o yuca · With potato or yuca.',
   },
@@ -71,7 +71,7 @@ export const categories = [
 
 // image: null -> se muestra en lista bilingüe sin foto
 export const dishes = [
-  // ESPECIAL DE LA CASA / HOUSE SPECIALS
+  // ESPECIALES DE LA CASA / HOUSE SPECIALS
   {
     id: 'chicharron',
     category: 'especiales',
@@ -93,6 +93,18 @@ export const dishes = [
     image: P + 'costichicharron.webp',
   },
   {
+    id: 'tuetano',
+    category: 'especiales',
+    name: 'Tuétano Mix',
+    en: 'Barrel Smoked Bone Marrow Mix',
+    price: 25.00,
+    description:
+      'Tuétano asado lentamente al barril con especias y hierbas frescas, servido con yuca dorada.',
+    descriptionEn:
+      'Slow barrel-roasted bone marrow with spices and fresh herbs, served with golden yuca.',
+    image: P + 'tuetano-al-barril.webp',
+  },
+  {
     id: 'media-plancha-pork-belly',
     category: 'especiales',
     name: 'Media Plancha de Pork Belly Crispy',
@@ -103,25 +115,15 @@ export const dishes = [
     image: P + 'media-plancha-pork-belly-crispy.webp',
   },
   {
-    id: 'maduro-queso',
-    category: 'especiales',
-    name: 'Maduro con Queso',
-    en: 'Ripe Plantain with Cheese',
-    price: 7.99,
-    description: 'Plátano macho maduro asado al barril cubierto con abundante queso fundido.',
-    descriptionEn: 'Barrel-roasted sweet ripe plantain topped with melted cheese.',
-    image: P + 'maduro-con-queso.webp',
-  },
-  {
     id: 'antojito-colombiano',
     category: 'especiales',
     name: 'Antojito Colombiano',
     en: 'Colombian Craving Plate',
     price: null,
     description:
-      'Tira de chicharrón crujiente al barril, morcilla artesanal, chorizo colombiano, arepitas asadas y guacamole fresco.',
+      'Crujiente chicharrón al barril, morcilla, chorizo colombiano, mini arepas asadas y guacamole.',
     descriptionEn:
-      'Crispy barrel-smoked pork belly strip, artisanal blood sausage, Colombian chorizo, grilled mini corn cakes and fresh guacamole.',
+      'Crispy barrel-smoked pork belly, blood sausage, Colombian chorizo, grilled mini arepas, and guacamole.',
     image: P + 'antojito-colombiano.webp',
   },
   {
@@ -131,9 +133,9 @@ export const dishes = [
     en: 'Tropical Temptation',
     price: null,
     description:
-      'Plátano maduro asado al barril bañado con lechera dulce y queso rallado.',
+      'Plátano maduro asado con queso, acompañado de trozos de chicharrón crujiente al barril y bolitas de queso especiadas.',
     descriptionEn:
-      'Barrel-roasted sweet ripe plantain drizzled with condensed milk and shredded cheese.',
+      'Grilled sweet ripe plantain topped with melted cheese, served with crispy barrel-smoked pork belly bites and seasoned cheese balls.',
     image: P + 'pecadito-tropical.webp',
   },
   {
@@ -143,34 +145,22 @@ export const dishes = [
     en: 'Creole Sampler',
     price: null,
     description:
-      'Porción de chicharrón al barril, costilla de cerdo, trocitos de yuca frita, patacones y ají de la casa.',
+      'Trozos de chicharrón crujiente al barril, carne de res, chorizo colombiano en rodajas y papas criollas.',
     descriptionEn:
-      'Portion of barrel-smoked pork belly, pork rib, fried yuca bites, plantain chips and house chili sauce.',
+      'Crispy barrel-smoked pork belly bites, beef, sliced Colombian chorizo, and yellow potatoes.',
     image: P + 'picadita-criolla.webp',
   },
   {
-    id: 'arepa-con-queso',
+    id: 'costilla-finas-hierbas',
     category: 'especiales',
-    name: 'Arepa con Queso y Lechera',
-    en: 'Corn Cake with Cheese & Condensed Milk',
-    price: null,
+    name: 'Costilla en Finas Hierbas',
+    en: 'Fine Herbs Barrel-Smoked Ribs',
+    price: 18.00,
     description:
-      'Arepa asada dorada con queso fundido y un toque de leche condensada.',
+      'Costilla ahumada al barril marinada en finas hierbas de la casa, servida con papa o yuca.',
     descriptionEn:
-      'Grilled corn cake topped with melted cheese and a touch of condensed milk.',
-    image: P + 'arepa-con-queso-y-lechera.webp',
-  },
-  {
-    id: 'tuetano',
-    category: 'especiales',
-    name: 'Tuétano al Barril',
-    en: 'Barrel Smoked Bone Marrow',
-    price: null,
-    description:
-      'Tuétano asado lentamente al barril con especias y hierbas frescas, servido con yuca dorada.',
-    descriptionEn:
-      'Slow barrel-roasted bone marrow with spices and fresh herbs, served with golden yuca.',
-    image: P + 'tuetano-al-barril.webp',
+      'Barrel-smoked ribs marinated in house fine herbs, served with potato or yuca.',
+    image: null,
   },
 
   // CORTES AL BARRIL / BARREL SMOKED CUTS
@@ -178,7 +168,7 @@ export const dishes = [
     id: 'ribeye',
     category: 'cortes',
     name: 'Ribeye al Barril',
-    en: 'Barrel Smoked Ribeye',
+    en: 'Barrel-Smoked Ribeye',
     price: 45.00,
     description:
       'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
@@ -187,10 +177,22 @@ export const dishes = [
     image: P + 'ribeye.webp',
   },
   {
+    id: 'new-york',
+    category: 'cortes',
+    name: 'NY Steak al Barril',
+    en: 'Barrel-Smoked NY Steak',
+    price: 43.00,
+    description:
+      'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
+    descriptionEn:
+      'Each cut includes chorizo, sausage, yuca, potato and sweet ripe plantain.',
+    image: P + 'new-york.webp',
+  },
+  {
     id: 'picana',
     category: 'cortes',
     name: 'Picaña al Barril',
-    en: 'Barrel Smoked Picaña',
+    en: 'Barrel-Smoked Picanha',
     price: 38.00,
     description:
       'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
@@ -202,7 +204,7 @@ export const dishes = [
     id: 'costillas-angus',
     category: 'cortes',
     name: 'Costilla de Res Angus al Barril',
-    en: 'Barrel Smoked Angus Beef Rib',
+    en: 'Barrel-Smoked Angus Beef Rib',
     price: 45.00,
     description:
       'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
@@ -214,7 +216,7 @@ export const dishes = [
     id: 'cordero',
     category: 'cortes',
     name: 'Costilla de Cordero al Barril',
-    en: 'Barrel Smoked Lamb Rib',
+    en: 'Barrel-Smoked Lamb Rib',
     price: 36.99,
     description:
       'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
@@ -226,25 +228,13 @@ export const dishes = [
     id: 'entrana',
     category: 'cortes',
     name: 'Entraña al Barril',
-    en: 'Barrel Smoked Skirt Steak',
+    en: 'Barrel-Smoked Skirt Steak',
     price: 28.99,
     description:
       'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
     descriptionEn:
       'Each cut includes chorizo, sausage, yuca, potato and sweet ripe plantain.',
     image: null,
-  },
-  {
-    id: 'new-york',
-    category: 'cortes',
-    name: 'New York al Barril',
-    en: 'Barrel Smoked New York Strip',
-    price: null,
-    description:
-      'Cada corte incluye chorizo, longaniza, yuca, papa y plátano macho maduro.',
-    descriptionEn:
-      'Each cut includes chorizo, sausage, yuca, potato and sweet ripe plantain.',
-    image: P + 'new-york.webp',
   },
 
   // ESPECIALES DEL BARRIL / BARREL SPECIALS
@@ -311,6 +301,28 @@ export const dishes = [
 
   // ACOMPAÑANTES DE LA CASA / SIDE ORDERS
   {
+    id: 'arepa-con-queso',
+    category: 'acompanantes',
+    name: '2 Arepas con Queso / Lechera',
+    en: '2 Sweet Corn Arepas with Cheese & Condensed Milk',
+    price: 9.99,
+    description:
+      'Dos arepas de choclo asadas rellenas con queso, bañadas en leche condensada.',
+    descriptionEn:
+      'Two grilled sweet corn arepas stuffed with cheese, drizzled with condensed milk.',
+    image: P + 'arepa-con-queso-y-lechera.webp',
+  },
+  {
+    id: 'maduro-queso',
+    category: 'acompanantes',
+    name: 'Maduro con Queso',
+    en: 'Ripe Plantain with Cheese',
+    price: 7.99,
+    description: 'Plátano macho maduro asado al barril cubierto con abundante queso fundido.',
+    descriptionEn: 'Barrel-roasted sweet ripe plantain topped with melted cheese.',
+    image: P + 'maduro-con-queso.webp',
+  },
+  {
     id: 'arroz-moro',
     category: 'acompanantes',
     name: 'Arroz Moro',
@@ -349,6 +361,16 @@ export const dishes = [
     description: 'Bocados de yuca dorados al punto.',
     descriptionEn: 'Golden fried yuca bites.',
     image: P + 'trocitos-de-yuca.webp',
+  },
+  {
+    id: 'tostones',
+    category: 'acompanantes',
+    name: 'Tostones',
+    en: 'Crispy Fried Green Plantains',
+    price: null,
+    description: 'Patacones de plátano verde fritos, dorados y crujientes.',
+    descriptionEn: 'Golden, crispy twice-fried green plantains.',
+    image: null,
   },
   {
     id: 'papa',
@@ -408,6 +430,16 @@ export const dishes = [
     price: 6.99,
     description: 'Longaniza artesanal tradicional.',
     descriptionEn: 'Traditional artisanal sausage.',
+    image: null,
+  },
+  {
+    id: 'tortillas-mano',
+    category: 'acompanantes',
+    name: 'Tortillas Hechas a Mano',
+    en: 'Handmade Tortillas',
+    price: 3.99,
+    description: 'Porción de tortillas recién hechas a mano.',
+    descriptionEn: 'Portion of fresh handmade tortillas.',
     image: null,
   },
 
