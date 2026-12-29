@@ -260,8 +260,6 @@ export const dishes = [
       { id: '1p', label: 'Para 1 persona', labelEn: 'For 1 person', price: 35.00 },
       { id: '2p', label: 'Para 2 personas', labelEn: 'For 2 people', price: 55.00 },
     ],
-    badge: 'Fines de semana',
-    badgeEn: 'Weekends',
     description:
       'Acompañada con vacío de res, costilla de res, chicharrón, yuca y maduro.',
     descriptionEn:
