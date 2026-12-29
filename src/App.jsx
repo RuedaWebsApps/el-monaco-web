@@ -39,7 +39,7 @@ export default function App() {
       </main>
       <Footer />
 
-      <DishModal dish={dish} added={cart.some((i) => i.id === dish?.id)} onClose={() => setDish(null)} onAdd={add} />
+      <DishModal dish={dish} cart={cart} onClose={() => setDish(null)} onAdd={add} />
       <CartDrawer open={cartOpen} items={cart} onClose={() => setCartOpen(false)} onQty={qty} onClear={() => setCart([])} />
 
       <a

@@ -26,7 +26,27 @@ function AddButton({ added, onClick, className = '' }) {
   );
 }
 
-function Card({ d, added, onAdd, onOpen }) {
+function Card({ d, cart, onAdd, onOpen }) {
+  const [optIdx, setOptIdx] = useState(0);
+  const hasOpts = Array.isArray(d.options) && d.options.length > 0;
+  const activeOpt = hasOpts ? d.options[optIdx] : null;
+  const displayPrice = activeOpt ? activeOpt.price : d.price;
+  const targetId = activeOpt ? `${d.id}-${activeOpt.id}` : d.id;
+  const added = cart.some((c) => c.id === targetId);
+
+  const handleAdd = () => {
+    if (activeOpt) {
+      onAdd({
+        ...d,
+        id: targetId,
+        name: `${d.name} (${activeOpt.label})`,
+        price: activeOpt.price,
+      });
+    } else {
+      onAdd(d);
+    }
+  };
+
   return (
     <article className="reveal group flex flex-col">
       <button
@@ -34,6 +54,11 @@ function Card({ d, added, onAdd, onOpen }) {
         className="relative flex aspect-[4/3] w-full cursor-pointer items-center justify-center overflow-hidden bg-plate p-6"
         aria-label={`Ver ${d.name}`}
       >
+        {d.badge && (
+          <span className="absolute left-3 top-3 z-20 bg-ember px-2.5 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-bone shadow-md">
+            {d.badge}{d.badgeEn ? ` · ${d.badgeEn}` : ''}
+          </span>
+        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ember/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -51,14 +76,40 @@ function Card({ d, added, onAdd, onOpen }) {
           <p className="display mt-0.5 text-[1.1rem] italic text-brass">{d.en}</p>
         </div>
         <div className="shrink-0 text-right flex flex-col items-end">
-          {d.price != null && (
+          {displayPrice != null && (
             <span className="display text-[1.4rem] font-semibold text-ember leading-none">
-              ${d.price.toFixed(2)}
+              ${displayPrice.toFixed(2)}
             </span>
           )}
-          <AddButton added={added} onClick={() => onAdd(d)} className={d.price != null ? 'mt-2' : 'mt-1.5'} />
+          <AddButton added={added} onClick={handleAdd} className={displayPrice != null ? 'mt-2' : 'mt-1.5'} />
         </div>
       </div>
+      {hasOpts && (
+        <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label={`Opciones de ${d.name}`}>
+          {d.options.map((opt, idx) => {
+            const selected = idx === optIdx;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setOptIdx(idx)}
+                className={`cursor-pointer border px-2.5 py-1.5 text-left transition-colors ${
+                  selected
+                    ? 'border-ember bg-ember/15 text-bone'
+                    : 'hairline bg-plate/50 text-ash hover:border-bone/30 hover:text-bone'
+                }`}
+              >
+                <span className="block text-[0.65rem] uppercase tracking-[0.14em]">
+                  {opt.label}
+                </span>
+                <span className="display text-[1.05rem] font-semibold text-ember">
+                  ${opt.price.toFixed(2)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       {(d.description || d.descriptionEn) && (
         <div className="mt-3 space-y-1.5 border-t hairline pt-3">
           {d.description && (
@@ -106,9 +157,7 @@ function Group({ cat, cart, onAdd, onOpen, solo }) {
   const plain = list.filter((d) => !d.image);
   const inCart = (id) => cart.some((c) => c.id === id);
   const cols =
-    cat.id === 'acompanantes'
-      ? 'sm:grid-cols-2 lg:grid-cols-4'
-      : cat.id === 'especiales'
+    cat.id === 'acompanantes' || cat.id === 'especiales' || cat.id === 'bandejas'
       ? 'sm:grid-cols-2 lg:grid-cols-4'
       : 'sm:grid-cols-2 lg:grid-cols-3';
 
@@ -127,7 +176,7 @@ function Group({ cat, cart, onAdd, onOpen, solo }) {
       {withImg.length > 0 && (
         <div className={`mt-10 grid gap-x-8 gap-y-14 ${cols}`}>
           {withImg.map((d) => (
-            <Card key={d.id} d={d} added={inCart(d.id)} onAdd={onAdd} onOpen={onOpen} />
+            <Card key={d.id} d={d} cart={cart} onAdd={onAdd} onOpen={onOpen} />
           ))}
         </div>
       )}

@@ -251,6 +251,24 @@ export const dishes = [
     image: P + 'bandeja-el-monaco.webp',
   },
   {
+    id: 'bandeja-llanera-trifasica',
+    category: 'bandejas',
+    name: 'Bandeja Llanera Trifásica',
+    en: 'Llanera Trifásica Platter',
+    price: 35.00,
+    options: [
+      { id: '1p', label: 'Para 1 persona', labelEn: 'For 1 person', price: 35.00 },
+      { id: '2p', label: 'Para 2 personas', labelEn: 'For 2 people', price: 55.00 },
+    ],
+    badge: 'Fines de semana',
+    badgeEn: 'Weekends',
+    description:
+      'Acompañada con vacío de res, costilla de res, chicharrón, yuca y maduro.',
+    descriptionEn:
+      'Served with beef flank steak, beef rib, barrel-smoked pork belly, yuca and sweet ripe plantain.',
+    image: P + 'bandeja-llanera-trifasica.webp',
+  },
+  {
     id: 'bandeja-charro',
     category: 'bandejas',
     name: 'Bandeja del Charro',
